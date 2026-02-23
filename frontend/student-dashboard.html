@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- NAVBAR START -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+
+            <a class="navbar-brand fw-bold" href="#">Smart Hostel</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <!-- Common Links -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html">Register</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="student-dashboard.html">Student</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="authority-dashboard.html">Authority</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin-dashboard.html">Admin</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="http://localhost:3000/logout" class="nav-link">Logout</a>
+
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+    <!-- NAVBAR END -->
+
+
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand">Student Dashboard</span>
+            <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <form action="/student/submit" method="POST" class="container mt-4">
+
+    <h4>Submit Complaint</h4>
+
+    <input type="text" name="title" class="form-control mb-2" placeholder="Room Number" required>
+
+    <input type="text" name="category" class="form-control mb-2" placeholder="Category" required>
+
+    <textarea name="description" class="form-control mb-2" placeholder="Description" required></textarea>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+
+</form>
+
+
+        <h4>My Complaints</h4>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="myComplaints"></tbody>
+        </table>
+
+    </div>
+
+
+    <script src="js/student.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+<h2>Authority Dashboard</h2>
+
+<% complaints.forEach(function(c) { %>
+    <div style="border:1px solid black; padding:15px; margin:15px;">
+        <h3>
+            <%= c.title %>
+        </h3>
+        <p>
+            <%= c.description %>
+        </p>
+        <p>Category: <%= c.category %>
+        </p>
+        <p>Priority: <%= c.priority %>
+        </p>
+        <p>Status: <%= c.status %>
+        </p>
+
+        <% if (c.student) { %>
+            <p>Student: <%= c.student.name %>
+            </p>
+            <% } %>
+
+                <form action="/authority/update/<%= c._id %>" method="POST">
+                    <select name="status">
+                        <option value="Pending" <%=c.status==="Pending" ? "selected" : "" %>>Pending</option>
+                        <option value="In Progress" <%=c.status==="In Progress" ? "selected" : "" %>>In Progress
+                        </option>
+                        <option value="Resolved" <%=c.status==="Resolved" ? "selected" : "" %>>Resolved</option>
+                    </select>
+
+
+                    <br><br>
+
+                    <textarea name="resolutionNotes" placeholder="Resolution Notes"></textarea>
+
+                    <br><br>
+
+                    <button type="submit">Update</button>
+                </form>
+    </div>
+    <% }) %>

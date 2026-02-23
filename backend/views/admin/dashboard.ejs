@@ -1,0 +1,18 @@
+<h2>Admin Dashboard</h2>
+
+<h3>Overview</h3>
+<p>Total Complaints: <%= total %></p>
+<p>Pending: <%= pending %></p>
+<p>In Progress: <%= inProgress %></p>
+<p>Resolved: <%= resolved %></p>
+
+<hr>
+
+<h3>Category-wise Complaints</h3>
+
+<% categoryStats.forEach(function(cat) { %>
+  <p><%= cat._id %> : <%= cat.count %></p>
+<% }) %>
+
+
+

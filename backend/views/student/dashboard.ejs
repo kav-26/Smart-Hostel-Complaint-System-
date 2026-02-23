@@ -1,0 +1,28 @@
+<h2>Student Dashboard</h2>
+
+<a href="/student/submit">Submit Complaint</a>
+<br><br>
+
+<h3>Your Complaints:</h3>
+
+<table border="1">
+  <tr>
+    <th>Title</th>
+    <th>Category</th>
+    <th>Priority</th>
+    <th>Status</th>
+  </tr>
+
+  <% complaints.forEach(function(complaint) { %>
+    <tr>
+      <td><%= complaint.title %></td>
+      <td><%= complaint.category %></td>
+      <td><%= complaint.priority %></td>
+      <td><%= complaint.status %></td>
+    </tr>
+  <% }) %>
+
+</table>
+
+<br>
+<a href="/logout">Logout</a>
